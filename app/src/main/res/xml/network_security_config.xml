@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FILE: network_security_config.xml -->
+<!-- FUNGSI: Mengatur kebijakan keamanan untuk koneksi network -->
+<network-security-config>
+    <!-- Konfigurasi default: blokir semua komunikasi HTTP (hanya izinkan HTTPS) -->
+    <!-- Ini adalah konfigurasi untuk tahap PRODUCTION -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" /> <!-- Hanya percaya certificate system -->
+        </trust-anchors>
+    </base-config>
+
+    <!-- DEVELOPMENT ONLY – HAPUS sebelum rilis -->
+    <!-- Hanya emulator (10.0.2.2) yang pakai HTTP; perangkat fisik harus HTTPS -->
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- Emulator Android: 10.0.2.2 = localhost dari dalam emulator -->
+        <domain includeSubdomains="true">10.0.2.2</domain>
+        <!-- localhost -->
+        <domain includeSubdomains="true">localhost</domain>
+    </domain-config>
+</network-security-config>
